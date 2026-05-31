@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Gewenbo", url: "https://psyverse.fun" }],
   alternates: { canonical: "/", languages: { en: "/", "zh-CN": "/", "x-default": "/" } },
   openGraph: {
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Civilization Engine · 文明引擎 — A bilingual Civilization Operating System mapping reality across 8 layers and 80 interconnected engines, from quarks to cosmos to consciousness to civilization, with a knowledge graph, a 13.8-billion-year timeline, and a curated guide" }],
     title: TITLE_EN,
     description:
       "8 layers · 80 engines · 1 system. A bilingual civilization operating system mapping everything from quarks to the future of intelligent civilization — interactive knowledge graph, a 13.8-billion-year timeline, and a curated guide.",
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
     alternateLocale: ["zh_CN"],
   },
   twitter: {
+    images: ["/twitter-image.png"],
     card: "summary_large_image",
     title: TITLE_EN,
     description: "From quarks to cosmos to consciousness to civilization — 8 layers, 80 interconnected engines, one unified map. Bilingual EN + 中文.",
