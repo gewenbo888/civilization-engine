@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #05070f;
+  --gold: #e8c24a;
+  --ghost: #e7ecfa;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #05070f;
+  background-image:
+    radial-gradient(ellipse 1200px 700px at 16% -8%, rgba(124, 108, 240, 0.12), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 88% 0%, rgba(56, 189, 248, 0.10), transparent 62%),
+    radial-gradient(ellipse 1300px 800px at 50% 122%, rgba(232, 194, 74, 0.08), transparent 60%);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.003em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(232, 194, 74, 0.35); color: #fff7e6; }
+
+/* geometric futurist display — the typeface of a control surface */
+.display { font-family: "Sora", ui-sans-serif, system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+.zh { font-family: "Noto Sans SC", sans-serif; font-weight: 500; letter-spacing: 0; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.62rem; color: #f7e4a6;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* gilt / starlight text */
+.gold-text {
+  color: #f7e4a6;
+  text-shadow: 0 0 26px rgba(232, 194, 74, 0.55), 0 0 70px rgba(184, 144, 31, 0.3);
+}
+.glow-text {
+  color: #e7ecfa;
+  text-shadow: 0 0 28px rgba(124, 108, 240, 0.5), 0 0 70px rgba(56, 189, 248, 0.28);
+}
+
+/* glass panel — instrument surface floating in the void */
+.holo {
+  background: linear-gradient(155deg, rgba(20, 27, 52, 0.62), rgba(8, 11, 24, 0.92));
+  border: 1px solid rgba(188, 198, 228, 0.12);
+  backdrop-filter: blur(11px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.holo:hover { border-color: rgba(232, 194, 74, 0.4); box-shadow: 0 0 44px -16px rgba(232, 194, 74, 0.45); }
+
+/* sharper console surface */
+.terminal {
+  background: linear-gradient(180deg, rgba(14, 19, 38, 0.92), rgba(8, 11, 24, 0.97));
+  border: 1px solid rgba(188, 198, 228, 0.14);
+  box-shadow: inset 0 1px 0 rgba(188, 198, 228, 0.06);
+}
+
+/* spectrum divider — the eight layers as a gradient */
+.rule-signal {
+  background: linear-gradient(90deg, transparent, #8b6cf0 10%, #34d399 26%, #22d3ee 40%, #6488ff 54%, #fb923c 66%, #fb7185 78%, #e879f9 88%, #e8c24a 96%, transparent);
+}
+
+/* faint coordinate grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(188, 198, 228, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(188, 198, 228, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.grid-fine {
+  background-image:
+    linear-gradient(rgba(188, 198, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(188, 198, 228, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* animated dash flow — signal moving along an edge */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 48s linear infinite; }
+
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 28s linear infinite; transform-origin: center; }
+
+@keyframes twinkle { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
+.twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(188,198,228,0.5) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3.4s linear infinite;
+}
+
+::-webkit-scrollbar { width: 10px; background: #05070f; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #161d38, #33406f); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #b8901f; }
